@@ -20,13 +20,11 @@ services:
     image: frappe/bench:latest
     command: bash /workspace/init.sh
     environment:
+      - SERVICE_URL_FRAPPE_8000
       - SHELL=/bin/bash
     working_dir: /home/frappe
     volumes:
       - .:/workspace
-    ports:
-      - 8000:8000
-      - 9000:9000
 
 volumes:
   mariadb-data:
